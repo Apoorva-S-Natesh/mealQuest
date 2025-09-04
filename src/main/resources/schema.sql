@@ -1,0 +1,27 @@
+CREATE TABLE restaurants (
+id VARCHAR(255) PRIMARY KEY,
+name VARCHAR(255) NOT NULL,
+description VARCHAR(500) NOT NULL,
+address VARCHAR(500) NOT NULL,
+);
+
+CREATE TABLE menu_items (
+id VARCHAR(255) PRIMARY KEY,
+restaurant_id VARCHAR(255) NOT NULL,
+name VARCHAR(100) NOT NULL,
+description VARCHAR(500),
+price DECIMAL(10,2) NOT NULL,
+category VARCHAR(50) NOT NULL,
+is_available BOOLEAN NOT NULL DEFAULT TRUE,
+preparation_time INTEGER NOT NULL,
+image_url VARCHAR(500),
+is_vegan BOOLEAN NOT NULL DEFAULT FALSE,
+is_vegetarian BOOLEAN NOT NULL DEFAULT FALSE,
+is_gluten_free BOOLEAN NOT NULL DEFAULT FALSE,
+is_keto BOOLEAN NOT NULL DEFAULT FALSE,
+is_dairy_free BOOLEAN NOT NULL DEFAULT FALSE,
+allergens VARCHAR(200),
+created_at TIMESTAMP NOT NULL,
+updated_at TIMESTAMP NOT NULL,
+FOREIGN KEY (restaurant_id) REFERENCES restaurants(id)
+);
