@@ -1,6 +1,6 @@
 package core.domain
 
-enum class DietaryInfo (
+data class DietaryInfo (
     val isVegan: Boolean = false,
     val isVegetarian: Boolean = false,
     val isGlutenFree: Boolean = false,
